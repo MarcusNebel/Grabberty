@@ -76,7 +76,6 @@ export function getMetadata(youtubeId: string): Promise<YoutubeMetadata> {
         const baseArgs = [
             '--js-runtimes', 'node',
             '--remote-components', 'ejs:github',
-            '--extractor-args', 'youtube:player-client=web_embedded',
         ]
 
         const finalArgs = [
@@ -104,6 +103,8 @@ export function getMetadata(youtubeId: string): Promise<YoutubeMetadata> {
                 reject(new Error(`yt-dlp error: ${errorData}`))
                 return
             }
+        
+            console.log(outputData)
 
             try {
                 const json = JSON.parse(outputData)
