@@ -1,19 +1,19 @@
 import fastify from '../../fastify'
 import { downloadMedia } from '../../functions/downloadMedia'
 
-export interface DownloadQuery {
+export interface DownloadHeaders {
     audioid?: string
     videoid?: string
     youtubeid?: string
 }
 
-fastify.get<{ Querystring: DownloadQuery }>('/api/download-media', async (request, reply) => {
-    const { audioid, videoid, youtubeid } = request.query
+fastify.get<{ Headers: DownloadHeaders }>('/api/download-media', async (request, reply) => {
+    const { audioid, videoid, youtubeid } = request.headers
 
     if(!audioid || !videoid || !youtubeid) {
         reply.code(400).send({
             success: false,
-            error: 'Missing audioId or videoId or youtubeId query parameter'
+            error: 'Missing audioId or videoId or youtubeId header'
         })
         return
     }
