@@ -116,7 +116,9 @@ export function getMetadata(youtubeId: string): Promise<YoutubeMetadata> {
                         (f: any) =>
                             f.vcodec &&
                             f.vcodec !== 'none' &&
-                            f.acodec == 'none'
+                            f.acodec == 'none' &&
+                            typeof f.filesize === 'number' &&
+                            f.filesize > 0
                     )
                     .map((f: any) => ({
                         format_id: f.format_id,
@@ -137,7 +139,9 @@ export function getMetadata(youtubeId: string): Promise<YoutubeMetadata> {
                         (f: any) =>
                             f.acodec &&
                             f.acodec !== 'none' &&
-                            f.vcodec === 'none'
+                            f.vcodec === 'none' &&
+                            typeof f.filesize === 'number' &&
+                            f.filesize > 0
                     )
                     .map((f: any) => ({
                         format_id: f.format_id,
